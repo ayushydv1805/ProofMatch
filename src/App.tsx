@@ -79,7 +79,7 @@ function App() {
     if (data) {
       const cloudProfile: Profile = {
         full_name: data.full_name ?? "",
-        email: data.email ?? "",
+        email: data.email || userEmail,
         college: data.college ?? "",
         degree: data.degree ?? "B.Tech",
         branch: data.branch ?? "",
