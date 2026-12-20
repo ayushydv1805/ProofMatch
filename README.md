@@ -12,6 +12,7 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Supabase profile persistence when environment variables are configured
 - Row-level security migration for private user profiles
 - Clear demo mode when no Supabase project is connected
+- Installable PWA shell for supported Android and desktop browsers
 
 ## Tech stack
 
@@ -51,7 +52,7 @@ Never put a Supabase secret/service-role key in a `VITE_*` variable or browser c
 Import this repository, use the Vite preset, and set the two environment variables above when Supabase is ready. Build command: `npm run build`; output directory: `dist`.
 
 ### Render
-Create a Static Site connected to this repository. Build command: `npm ci && npm run build`; publish directory: `dist`. Add the same two environment variables when Supabase is ready.
+Create a Static Site connected to this repository. Build command: `npm install && npm run build`; publish directory: `dist`. Add the same two environment variables when Supabase is ready.
 
 ## Product integrity
 
