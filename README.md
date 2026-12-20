@@ -4,7 +4,7 @@
 
 ProofMatch is being built as a career intelligence workspace for students, freshers and professionals. It will grow from a transparent resume/job-fit foundation into an evidence-backed career preparation platform.
 
-## Phase 1 through Phase 6 include
+## Phase 1 through Phase 7 include
 
 - Responsive application shell and dashboard
 - Career profile setup and local persistence
@@ -45,6 +45,8 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Phase 5 question generation is deterministic and uses the saved job-match skill vocabulary; no resume or job description is sent to an external AI provider.
 - Interview answers are stored in the user's private `interview_preps` rows when signed in, or in local browser storage in demo mode. The rubric is a self-review checklist, not automatic semantic answer grading.
 - Phase 6 completed mock transcripts and activity summaries are stored in the user's private `mock_interview_sessions` rows. An in-progress round is temporarily autosaved in that browser so it can be resumed after a refresh; it is synced to the account when completed.
+- DSA practice code runs in a separate browser worker with a short timeout. The Phase 7 runner supports JavaScript function solutions only; it is not a secure multi-language judge or a hidden-test certification service.
+- DSA drafts and progress are stored in the user's private `dsa_attempts` rows when signed in, or in local browser storage in demo mode.
 - Mock interview reports measure answer activity and self-assessment only. They do not grade technical correctness, imitate a real employer's exact interview, or predict hiring outcomes.
 - Completing a roadmap task means the stated deliverable was produced; it does not automatically endorse adding that skill to a resume.
 
@@ -66,11 +68,12 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 7. Apply `supabase/migrations/202612200004_skill_roadmaps.sql` after the Phase 3 migration.
 8. Apply `supabase/migrations/202612200005_interview_preps.sql` after the Phase 4 migration.
 9. Apply `supabase/migrations/202612200006_mock_interview_sessions.sql` after the Phase 5 migration.
-10. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
+10. Apply `supabase/migrations/202612200007_dsa_attempts.sql` after the Phase 6 migration.
+11. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
    - `https://proofmatch-ayush0018.vercel.app/**`
    - `https://proofmatch-e5xs.onrender.com/**`
    - `http://localhost:5173/**`
-11. Start the app: `npm run dev`
+12. Start the app: `npm run dev`
 
 Without Supabase variables, the app runs in **local demo mode**. Profile edits are stored in this browser only. Demo mode is not an authenticated account and does not sync across devices.
 

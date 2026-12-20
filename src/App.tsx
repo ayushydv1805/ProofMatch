@@ -16,8 +16,9 @@ const JobMatcher = lazy(() => import("./features/jobs/JobMatcher"));
 const SkillRoadmap = lazy(() => import("./features/roadmap/SkillRoadmap"));
 const InterviewPrep = lazy(() => import("./features/interviews/InterviewPrep"));
 const MockSimulator = lazy(() => import("./features/simulator/MockSimulator"));
+const DSAPractice = lazy(() => import("./features/dsa/DSAPractice"));
 
-type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "simulator" | "settings";
+type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "simulator" | "dsa" | "settings";
 type Notice = { title: string; message: string; tone?: "success" | "info" | "warning" };
 
 const navigation = [
@@ -27,6 +28,7 @@ const navigation = [
   { key: "roadmap" as View, label: "Skill roadmap", icon: BookOpen, group: "GROWTH", badge: "LIVE" },
   { key: "interviews" as View, label: "Interview prep", icon: Users, group: "GROWTH", badge: "LIVE" },
   { key: "simulator" as View, label: "Mock simulator", icon: Timer, group: "GROWTH", badge: "LIVE" },
+  { key: "dsa" as View, label: "DSA practice", icon: Code2, group: "GROWTH", badge: "LIVE" },
   { key: "profile" as View, label: "Career profile", icon: UserRound, group: "ACCOUNT" },
   { key: "settings" as View, label: "Settings", icon: Settings, group: "ACCOUNT" },
 ];
@@ -227,7 +229,8 @@ function App() {
           {view === "roadmap" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your skill roadmap...</div>}><SkillRoadmap onOpenJobs={() => setView("jobs")} /></Suspense>}
           {view === "interviews" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing interview practice...</div>}><InterviewPrep onOpenJobs={() => setView("jobs")} /></Suspense>}
           {view === "simulator" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing mock simulator...</div>}><MockSimulator onOpenPrep={() => setView("interviews")} /></Suspense>}
-          {view !== "overview" && view !== "profile" && view !== "workspace" && view !== "jobs" && view !== "roadmap" && view !== "interviews" && view !== "simulator" && <ComingSoon view={view} onBack={() => setView("overview")} />}
+          {view === "dsa" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing DSA practice...</div>}><DSAPractice userId={sessionUser?.id ?? null} /></Suspense>}
+          {view !== "overview" && view !== "profile" && view !== "workspace" && view !== "jobs" && view !== "roadmap" && view !== "interviews" && view !== "simulator" && view !== "dsa" && <ComingSoon view={view} onBack={() => setView("overview")} />}
         </div>
         <footer className="app-footer"><span>© 2026 ProofMatch</span><span><ShieldCheck size={13} /> Your data stays yours</span><span>Built for better career decisions</span></footer>
       </main>
