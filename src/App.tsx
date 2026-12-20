@@ -13,6 +13,7 @@ import { EMPTY_PROFILE, readLocalProfile, writeLocalProfile } from "./lib/profil
 import type { Profile } from "./lib/profile";
 const ResumeWorkspace = lazy(() => import("./features/resume/ResumeWorkspace"));
 const JobMatcher = lazy(() => import("./features/jobs/JobMatcher"));
+const SkillRoadmap = lazy(() => import("./features/roadmap/SkillRoadmap"));
 
 type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "settings";
 type Notice = { title: string; message: string; tone?: "success" | "info" | "warning" };
@@ -21,7 +22,7 @@ const navigation = [
   { key: "overview" as View, label: "Overview", icon: LayoutDashboard, group: "WORKSPACE" },
   { key: "workspace" as View, label: "Resume workspace", icon: FileSearch, group: "WORKSPACE" },
   { key: "jobs" as View, label: "Job matches", icon: Target, group: "WORKSPACE", badge: "LIVE" },
-  { key: "roadmap" as View, label: "Skill roadmap", icon: BookOpen, group: "GROWTH", badge: "NEXT" },
+  { key: "roadmap" as View, label: "Skill roadmap", icon: BookOpen, group: "GROWTH", badge: "LIVE" },
   { key: "interviews" as View, label: "Interview prep", icon: Users, group: "GROWTH", badge: "NEXT" },
   { key: "profile" as View, label: "Career profile", icon: UserRound, group: "ACCOUNT" },
   { key: "settings" as View, label: "Settings", icon: Settings, group: "ACCOUNT" },
@@ -220,7 +221,8 @@ function App() {
           {view === "profile" && <ProfilePage profile={profile} onSave={saveProfile} saving={saving} />}
           {view === "workspace" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your resume workspace...</div>}><ResumeWorkspace userId={sessionUser?.id ?? null} /></Suspense>}
           {view === "jobs" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your job matcher...</div>}><JobMatcher /></Suspense>}
-          {view !== "overview" && view !== "profile" && view !== "workspace" && view !== "jobs" && <ComingSoon view={view} onBack={() => setView("overview")} />}
+          {view === "roadmap" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your skill roadmap...</div>}><SkillRoadmap onOpenJobs={() => setView("jobs")} /></Suspense>}
+          {view !== "overview" && view !== "profile" && view !== "workspace" && view !== "jobs" && view !== "roadmap" && <ComingSoon view={view} onBack={() => setView("overview")} />}
         </div>
         <footer className="app-footer"><span>© 2026 ProofMatch</span><span><ShieldCheck size={13} /> Your data stays yours</span><span>Built for better career decisions</span></footer>
       </main>

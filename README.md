@@ -4,7 +4,7 @@
 
 ProofMatch is being built as a career intelligence workspace for students, freshers and professionals. It will grow from a transparent resume/job-fit foundation into an evidence-backed career preparation platform.
 
-## Phase 1, Phase 2 and Phase 3 include
+## Phase 1 through Phase 4 include
 
 - Responsive application shell and dashboard
 - Career profile setup and local persistence
@@ -21,8 +21,11 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Job description matching against saved resume analyses
 - Required vs preferred skills, detected gaps, evidence checks and prioritized recommendations
 - Private job-match history for signed-in users, with local browser history in demo mode
+- Four-week skill development roadmaps generated from saved job-match gaps
+- Skill-specific learning exercises, portfolio project milestones and explicit deliverables
+- Saved roadmap history, task completion tracking, progress calculation and Markdown export
 
-## Phase 2 and Phase 3 privacy and scoring notes
+## Phase 2 through Phase 4 privacy and scoring notes
 
 - Original PDF/DOCX files are parsed in the browser and are not uploaded to the server.
 - Saving a report stores the extracted contact summary and analysis JSON, not the original file or full extracted text.
@@ -32,6 +35,9 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Phase 3 uses an explainable local rules engine; no resume or job-description text is sent to an external AI provider.
 - The pasted job description and derived result are saved to the user's private history when signed in; the original resume file and full extracted resume text are not stored.
 - Job-fit scores are estimates based on detected skill terms and recognised resume sections, not employer ATS scores or hiring predictions.
+- Phase 4 creates a deterministic four-week learning plan from a saved job comparison; no external AI provider receives resume or job-description content.
+- Signed-in roadmap content and completion status are stored in the user's private `skill_roadmaps` rows. Demo roadmaps remain in local browser storage.
+- Completing a roadmap task means the stated deliverable was produced; it does not automatically endorse adding that skill to a resume.
 
 ## Tech stack
 
@@ -48,11 +54,12 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 4. Add the URL and publishable key from a dedicated ProofMatch Supabase project.
 5. Apply `supabase/migrations/202612200001_initial_profiles.sql` to that project.
 6. Apply `supabase/migrations/202612200003_job_matches.sql` after the Phase 2 migration.
-7. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
+7. Apply `supabase/migrations/202612200004_skill_roadmaps.sql` after the Phase 3 migration.
+8. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
    - `https://proofmatch-ayush0018.vercel.app/**`
    - `https://proofmatch-e5xs.onrender.com/**`
    - `http://localhost:5173/**`
-8. Start the app: `npm run dev`
+9. Start the app: `npm run dev`
 
 Without Supabase variables, the app runs in **local demo mode**. Profile edits are stored in this browser only. Demo mode is not an authenticated account and does not sync across devices.
 
