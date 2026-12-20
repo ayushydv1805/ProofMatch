@@ -157,7 +157,7 @@ export default function DSAPractice({ userId }: Props) {
     setRunResult(null);
     setActiveSeconds(0);
     setShowAllTests(false);
-  }, [selectedId]);
+  }, [selectedId, loading]);
 
   useEffect(() => {
     const interval = window.setInterval(() => setActiveSeconds((value) => value + 1), 1000);
@@ -345,7 +345,7 @@ export default function DSAPractice({ userId }: Props) {
 
         <div className="dsa-guidance-row">
           <div className="panel-card dsa-guidance"><BookOpen size={16} /><div><strong>Interview habit</strong><p>Explain the brute-force idea first, then improve the time or space complexity and test edge cases aloud.</p></div></div>
-          <div className="panel-card dsa-guidance"><ShieldCheck size={16} /><div><strong>Execution note</strong><p>Your JavaScript runs in a separate browser worker with a 1.5-second limit. It cannot access your app session or Supabase credentials.</p></div></div>
+          <div className="panel-card dsa-guidance"><ShieldCheck size={16} /><div><strong>Execution note</strong><p>The runner executes in a separate browser worker with a 1.5-second timeout. Only run code you understand; this is a practice runner, not a hardened online judge.</p></div></div>
         </div>
       </section>
     </div>
