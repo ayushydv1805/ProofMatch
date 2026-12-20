@@ -51,8 +51,8 @@ export async function extractResumeText(file: File): Promise<ExtractedDocument> 
       const pageText = content.items.map((item) => {
         if (!("str" in item) || typeof item.str !== "string") return "";
         const endOfLine = "hasEOL" in item && item.hasEOL;
-        return item.str + (endOfLine ? "\\n" : " ");
-      }).join("").replace(/[ \\t]+\\n/g, "\\n").trim();
+        return item.str + (endOfLine ? "\n" : " ");
+      }).join("").replace(/[ \t]+\n/g, "\n").trim();
       pageTexts.push(pageText);
       page.cleanup();
     }
