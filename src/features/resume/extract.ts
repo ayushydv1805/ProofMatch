@@ -1,9 +1,3 @@
-import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
-import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import mammoth from "mammoth";
-
-GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
-
 export interface ExtractedDocument {
   text: string;
   pageCount: number;
@@ -27,6 +21,7 @@ export async function extractResumeText(file: File): Promise<ExtractedDocument> 
 
   const buffer = await file.arrayBuffer();
   if (isDocx) {
+    const mammoth = await import("mammoth");
     const result = await mammoth.extractRawText({ arrayBuffer: buffer });
     const warnings = result.messages
       .filter((message) => message.type === "warning")
@@ -38,6 +33,11 @@ export async function extractResumeText(file: File): Promise<ExtractedDocument> 
     };
   }
 
+  const [{ getDocument, GlobalWorkerOptions }, workerModule] = await Promise.all([
+    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  GlobalWorkerOptions.workerSrc = workerModule.default;
   const loadingTask = getDocument({ data: new Uint8Array(buffer) });
   const pdf = await loadingTask.promise;
   try {

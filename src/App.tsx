@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BookOpen,
@@ -11,7 +11,7 @@ import {
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { EMPTY_PROFILE, readLocalProfile, writeLocalProfile } from "./lib/profile";
 import type { Profile } from "./lib/profile";
-import ResumeWorkspace from "./features/resume/ResumeWorkspace";
+const ResumeWorkspace = lazy(() => import("./features/resume/ResumeWorkspace"));
 
 type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "settings";
 type Notice = { title: string; message: string; tone?: "success" | "info" | "warning" };
@@ -217,7 +217,7 @@ function App() {
           {isDemo && <div className="demo-banner"><span className="demo-dot" /><span><strong>Demo workspace</strong> — changes are saved in this browser only.</span><button onClick={() => setAuthOpen(true)}>Connect account <ArrowRight size={13} /></button></div>}
           {view === "overview" && <Dashboard profile={profile} displayName={displayName} onEdit={() => setView("profile")} onResume={() => setView("workspace")} onNotice={setNotice} />}
           {view === "profile" && <ProfilePage profile={profile} onSave={saveProfile} saving={saving} />}
-          {view === "workspace" && <ResumeWorkspace userId={sessionUser?.id ?? null} />}
+          {view === "workspace" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your resume workspace...</div>}><ResumeWorkspace userId={sessionUser?.id ?? null} /></Suspense>}
           {view !== "overview" && view !== "profile" && view !== "workspace" && <ComingSoon view={view} onBack={() => setView("overview")} />}
         </div>
         <footer className="app-footer"><span>© 2026 ProofMatch</span><span><ShieldCheck size={13} /> Your data stays yours</span><span>Built for better career decisions</span></footer>
