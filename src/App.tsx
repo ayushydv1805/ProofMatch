@@ -46,19 +46,28 @@ function App() {
       if (user) {
         setSessionUser({ id: user.id, email: user.email ?? "" });
         setUserEmail(user.email ?? "");
-        void loadCloudProfile(user.id);
+        setProfile(EMPTY_PROFILE);
+        writeLocalProfile(EMPTY_PROFILE);
       }
     });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       const user = session?.user;
       setSessionUser(user ? { id: user.id, email: user.email ?? "" } : null);
       if (user) {
         setUserEmail(user.email ?? "");
-        setProfile((current) => ({ ...current, email: user.email ?? current.email }));
+        setProfile({ ...EMPTY_PROFILE, email: user.email ?? "" });
+        writeLocalProfile(EMPTY_PROFILE);
+      } else if (event === "SIGNED_OUT") {
+        setProfile(EMPTY_PROFILE);
+        writeLocalProfile(EMPTY_PROFILE);
       }
     });
     return () => listener.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (sessionUser?.id) void loadCloudProfile(sessionUser.id);
+  }, [sessionUser?.id]);
 
   async function loadCloudProfile(userId: string) {
     if (!supabase) return;
@@ -80,7 +89,8 @@ function App() {
         preferred_location: data.preferred_location ?? "India",
       };
       setProfile(cloudProfile);
-      writeLocalProfile(cloudProfile);
+    } else {
+      setProfile({ ...EMPTY_PROFILE, email: userEmail });
     }
   }
 
@@ -96,7 +106,6 @@ function App() {
         });
         if (error) throw error;
         setProfile(nextProfile);
-        writeLocalProfile(nextProfile);
         setNotice({ title: "Profile synced", message: "Your career profile has been saved to your ProofMatch account.", tone: "success" });
       } else {
         setProfile(nextProfile);
