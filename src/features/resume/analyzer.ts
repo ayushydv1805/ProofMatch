@@ -191,7 +191,6 @@ export function analyzeResume(rawText: string, sourceFormat: "PDF" | "DOCX", pag
   const warnings = [...extractionWarnings];
   if (wordCount < 80) warnings.push("Text extraction returned very little content. If this is a scanned PDF, this version does not perform OCR.");
   if (pageCount > 2) warnings.push("The document has more than two pages. Check whether all content is relevant to your target role.");
-  if (pageCount === 0) warnings.push("Page count was unavailable for this document.");
   return {
     score, scoreLabel, wordCount, pageCount, bulletCount: bulletLines.length,
     quantifiedBulletCount, actionBulletCount, skills, contact, sections, checks, breakdown,
