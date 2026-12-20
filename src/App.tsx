@@ -11,13 +11,14 @@ import {
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { EMPTY_PROFILE, readLocalProfile, writeLocalProfile } from "./lib/profile";
 import type { Profile } from "./lib/profile";
+import ResumeWorkspace from "./features/resume/ResumeWorkspace";
 
 type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "settings";
 type Notice = { title: string; message: string; tone?: "success" | "info" | "warning" };
 
 const navigation = [
   { key: "overview" as View, label: "Overview", icon: LayoutDashboard, group: "WORKSPACE" },
-  { key: "workspace" as View, label: "Resume workspace", icon: FileSearch, group: "WORKSPACE", badge: "NEXT" },
+  { key: "workspace" as View, label: "Resume workspace", icon: FileSearch, group: "WORKSPACE" },
   { key: "jobs" as View, label: "Job matches", icon: Target, group: "WORKSPACE", badge: "NEXT" },
   { key: "roadmap" as View, label: "Skill roadmap", icon: BookOpen, group: "GROWTH", badge: "NEXT" },
   { key: "interviews" as View, label: "Interview prep", icon: Users, group: "GROWTH", badge: "NEXT" },
@@ -187,7 +188,7 @@ function App() {
         ))}
 
         <div className="sidebar-bottom">
-          <div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><strong>Need a hand?</strong><p>Explore the ProofMatch getting started guide.</p><button onClick={() => setNotice({ title: "Getting started", message: "Set up your career profile now. Resume analysis and job matching arrive in the next build phase.", tone: "info" })}>View guide <ArrowRight size={13} /></button></div>
+          <div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><strong>Need a hand?</strong><p>Upload your resume and review your starting point.</p><button onClick={() => setView("workspace")}>Open resume workspace <ArrowRight size={13} /></button></div>
           <div className="sidebar-user">
             <div className="avatar">{(profile.full_name || userEmail || "PM").slice(0, 1).toUpperCase()}</div>
             <div className="user-copy"><strong>{profile.full_name || (sessionUser ? "Your account" : "Demo user")}</strong><span>{sessionUser?.email || "Local workspace"}</span></div>
@@ -214,9 +215,10 @@ function App() {
 
         <div className="content-wrap">
           {isDemo && <div className="demo-banner"><span className="demo-dot" /><span><strong>Demo workspace</strong> — changes are saved in this browser only.</span><button onClick={() => setAuthOpen(true)}>Connect account <ArrowRight size={13} /></button></div>}
-          {view === "overview" && <Dashboard profile={profile} displayName={displayName} onEdit={() => setView("profile")} onNotice={setNotice} />}
+          {view === "overview" && <Dashboard profile={profile} displayName={displayName} onEdit={() => setView("profile")} onResume={() => setView("workspace")} onNotice={setNotice} />}
           {view === "profile" && <ProfilePage profile={profile} onSave={saveProfile} saving={saving} />}
-          {view !== "overview" && view !== "profile" && <ComingSoon view={view} onBack={() => setView("overview")} />}
+          {view === "workspace" && <ResumeWorkspace userId={sessionUser?.id ?? null} />}
+          {view !== "overview" && view !== "profile" && view !== "workspace" && <ComingSoon view={view} onBack={() => setView("overview")} />}
         </div>
         <footer className="app-footer"><span>© 2026 ProofMatch</span><span><ShieldCheck size={13} /> Your data stays yours</span><span>Built for better career decisions</span></footer>
       </main>
@@ -227,7 +229,7 @@ function App() {
   );
 }
 
-function Dashboard({ profile, displayName, onEdit, onNotice }: { profile: Profile; displayName: string; onEdit: () => void; onNotice: (notice: Notice) => void }) {
+function Dashboard({ profile, displayName, onEdit, onResume, onNotice }: { profile: Profile; displayName: string; onEdit: () => void; onResume: () => void; onNotice: (notice: Notice) => void }) {
   const completed = [profile.full_name, profile.college, profile.branch, profile.graduation_year, profile.target_roles.length ? "role" : ""].filter(Boolean).length;
   const completion = Math.round((completed / 5) * 100);
   const formattedDate = new Intl.DateTimeFormat("en-IN", { weekday: "long", month: "long", day: "numeric" }).format(new Date());
@@ -239,7 +241,7 @@ function Dashboard({ profile, displayName, onEdit, onNotice }: { profile: Profil
     </div>
 
     <section className="hero-panel">
-      <div className="hero-content"><div className="hero-kicker"><Sparkles size={14} /> YOUR CAREER SNAPSHOT</div><h2>Build a career story<br /><em>that speaks for itself.</em></h2><p>Bring your experience, skills and ambitions into one place. ProofMatch will help you turn them into your next opportunity.</p><div className="hero-actions"><button className="button button-white" onClick={onEdit}>Complete your profile <ArrowRight size={15} /></button><span><ShieldCheck size={14} /> Private by design</span></div></div>
+      <div className="hero-content"><div className="hero-kicker"><Sparkles size={14} /> YOUR CAREER SNAPSHOT</div><h2>Build a career story<br /><em>that speaks for itself.</em></h2><p>Bring your experience, skills and ambitions into one place. ProofMatch will help you turn them into your next opportunity.</p><div className="hero-actions"><button className="button button-white" onClick={onResume}>Analyse your resume <ArrowRight size={15} /></button><button className="button button-quiet" onClick={onEdit}>Career profile</button><span><ShieldCheck size={14} /> Private by design</span></div></div>
       <div className="hero-art" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" /><div className="art-center"><div className="art-spark"><Sparkles size={25} /></div><span>YOUR NEXT<br />CHAPTER</span></div><div className="float-card float-card-top"><div className="float-icon green"><Check size={13} /></div><span><b>Career profile</b><small>Taking shape</small></span></div><div className="float-card float-card-bottom"><div className="float-icon blue"><Target size={13} /></div><span><b>Clear direction</b><small>One step at a time</small></span></div><div className="art-star star-a">✳</div><div className="art-star star-b">✧</div></div>
     </section>
 
@@ -258,17 +260,17 @@ function Dashboard({ profile, displayName, onEdit, onNotice }: { profile: Profil
             { title: "Add your basic details", desc: "Name, college and graduation year", done: Boolean(profile.full_name && profile.college && profile.graduation_year), icon: UserRound },
             { title: "Choose your target role", desc: "Tell ProofMatch where you want to go", done: profile.target_roles.length > 0, icon: Target },
             { title: "Set your career preferences", desc: "Experience level and preferred location", done: Boolean(profile.experience_level && profile.preferred_location), icon: Compass },
-            { title: "Add your first resume", desc: "Resume analysis unlocks in Phase 2", done: false, disabled: true, icon: FileText },
+            { title: "Add your first resume", desc: "Upload and review your resume", done: false, icon: FileText },
             { title: "Explore your job matches", desc: "Role matching unlocks in Phase 3", done: false, disabled: true, icon: BriefcaseBusiness },
-          ].map((item, index) => { const Icon = item.icon; return <div className={`setup-item ${item.done ? "done" : ""} ${item.disabled ? "disabled" : ""}`} key={item.title}><div className="setup-check">{item.done ? <Check size={14} /> : <Icon size={15} />}</div><div className="setup-copy"><strong>{item.title}</strong><span>{item.desc}</span></div>{item.disabled ? <span className="locked-label">UP NEXT</span> : item.done ? <span className="done-label">DONE</span> : <button className="mini-arrow" onClick={onEdit}><ArrowRight size={15} /></button>}</div>; })}
+          ].map((item, index) => { const Icon = item.icon; return <div className={`setup-item ${item.done ? "done" : ""} ${item.disabled ? "disabled" : ""}`} key={item.title}><div className="setup-check">{item.done ? <Check size={14} /> : <Icon size={15} />}</div><div className="setup-copy"><strong>{item.title}</strong><span>{item.desc}</span></div>{item.disabled ? <span className="locked-label">UP NEXT</span> : item.done ? <span className="done-label">DONE</span> : <button className="mini-arrow" onClick={item.title === "Add your first resume" ? onResume : onEdit}><ArrowRight size={15} /></button>}</div>; })}
         </div>
       </section>
 
       <section className="panel-card next-panel">
         <div className="panel-heading"><div><h3>Coming into focus</h3><p>What we're building for you.</p></div><div className="sparkle-badge"><Sparkles size={15} /></div></div>
-        <div className="feature-preview"><div className="feature-icon feature-lilac"><FileSearch size={18} /></div><div><strong>Resume intelligence</strong><p>Understand how clearly your resume tells your story.</p></div><span className="feature-status">PHASE 2</span></div>
-        <div className="feature-preview"><div className="feature-icon feature-peach"><Target size={18} /></div><div><strong>Evidence-based job fit</strong><p>See which requirements your experience supports.</p></div><span className="feature-status">PHASE 3</span></div>
-        <div className="feature-preview"><div className="feature-icon feature-mint"><TrendingUp size={18} /></div><div><strong>Skill gap roadmap</strong><p>Turn the next skill to learn into a clear plan.</p></div><span className="feature-status">PHASE 4</span></div>
+        <div className="feature-preview"><div className="feature-icon feature-lilac"><Target size={18} /></div><div><strong>Evidence-based job fit</strong><p>Compare your resume with a role requirement by requirement.</p></div><span className="feature-status">PHASE 3</span></div>
+        <div className="feature-preview"><div className="feature-icon feature-peach"><TrendingUp size={18} /></div><div><strong>Skill gap roadmap</strong><p>Turn missing evidence into practical learning steps.</p></div><span className="feature-status">PHASE 4</span></div>
+        <div className="feature-preview"><div className="feature-icon feature-mint"><Users size={18} /></div><div><strong>Interview readiness</strong><p>Practice questions grounded in your resume and target role.</p></div><span className="feature-status">PHASE 5</span></div>
         <button className="roadmap-link" onClick={() => onNotice({ title: "Product roadmap", message: "Resume intelligence, job matching and evidence mapping are planned for the next development phases.", tone: "info" })}>Explore product roadmap <ArrowRight size={14} /></button>
       </section>
     </div>

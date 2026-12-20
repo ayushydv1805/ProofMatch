@@ -4,7 +4,7 @@
 
 ProofMatch is being built as a career intelligence workspace for students, freshers and professionals. It will grow from a transparent resume/job-fit foundation into an evidence-backed career preparation platform.
 
-## Phase 1 includes
+## Phase 1 and Phase 2 include
 
 - Responsive application shell and dashboard
 - Career profile setup and local persistence
@@ -13,6 +13,19 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Row-level security migration for private user profiles
 - Clear demo mode when no Supabase project is connected
 - Installable PWA shell for supported Android and desktop browsers
+- Browser-side PDF and DOCX resume text extraction
+- Resume section, contact and technical skill detection
+- Transparent rule-based resume readiness score and score breakdown
+- Actionable resume quality checks and JSON report export
+- Private saved analysis history in Supabase or local browser storage
+
+## Phase 2 privacy and scoring notes
+
+- Original PDF/DOCX files are parsed in the browser and are not uploaded to the server.
+- Saving a report stores the extracted contact summary and analysis JSON, not the original file or full extracted text.
+- Demo reports are stored only in local browser storage.
+- The readiness score is a transparent text-based checklist estimate, not a universal ATS score or hiring prediction.
+- Scanned/image-only PDFs are flagged; OCR is not included in this phase.
 
 ## Tech stack
 
