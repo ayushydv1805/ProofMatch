@@ -62,6 +62,6 @@ export async function extractResumeText(file: File): Promise<ExtractedDocument> 
       warnings: [],
     };
   } finally {
-    await pdf.destroy();
+    await loadingTask.destroy();
   }
 }
