@@ -129,9 +129,13 @@ function App() {
     setSaving(true);
     try {
       if (authMode === "signup") {
-        const { error } = await supabase.auth.signUp({ email: userEmail, password });
+        const { error } = await supabase.auth.signUp({
+          email: userEmail,
+          password,
+          options: { emailRedirectTo: window.location.origin },
+        });
         if (error) throw error;
-        setNotice({ title: "Check your email", message: "Confirm your email address to finish creating your ProofMatch account.", tone: "success" });
+        setNotice({ title: "Check your email", message: "Confirm your email address to finish creating your ProofMatch account. The confirmation link will return you to this site.", tone: "success" });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: userEmail, password });
         if (error) throw error;
