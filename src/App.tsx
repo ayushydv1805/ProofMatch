@@ -12,6 +12,7 @@ import { isSupabaseConfigured, supabase } from "./lib/supabase";
 import { EMPTY_PROFILE, readLocalProfile, writeLocalProfile } from "./lib/profile";
 import type { Profile } from "./lib/profile";
 const ResumeWorkspace = lazy(() => import("./features/resume/ResumeWorkspace"));
+const JobMatcher = lazy(() => import("./features/jobs/JobMatcher"));
 
 type View = "overview" | "profile" | "workspace" | "jobs" | "roadmap" | "interviews" | "settings";
 type Notice = { title: string; message: string; tone?: "success" | "info" | "warning" };
@@ -19,7 +20,7 @@ type Notice = { title: string; message: string; tone?: "success" | "info" | "war
 const navigation = [
   { key: "overview" as View, label: "Overview", icon: LayoutDashboard, group: "WORKSPACE" },
   { key: "workspace" as View, label: "Resume workspace", icon: FileSearch, group: "WORKSPACE" },
-  { key: "jobs" as View, label: "Job matches", icon: Target, group: "WORKSPACE", badge: "NEXT" },
+  { key: "jobs" as View, label: "Job matches", icon: Target, group: "WORKSPACE", badge: "LIVE" },
   { key: "roadmap" as View, label: "Skill roadmap", icon: BookOpen, group: "GROWTH", badge: "NEXT" },
   { key: "interviews" as View, label: "Interview prep", icon: Users, group: "GROWTH", badge: "NEXT" },
   { key: "profile" as View, label: "Career profile", icon: UserRound, group: "ACCOUNT" },
@@ -218,7 +219,8 @@ function App() {
           {view === "overview" && <Dashboard profile={profile} displayName={displayName} onEdit={() => setView("profile")} onResume={() => setView("workspace")} onNotice={setNotice} />}
           {view === "profile" && <ProfilePage profile={profile} onSave={saveProfile} saving={saving} />}
           {view === "workspace" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your resume workspace...</div>}><ResumeWorkspace userId={sessionUser?.id ?? null} /></Suspense>}
-          {view !== "overview" && view !== "profile" && view !== "workspace" && <ComingSoon view={view} onBack={() => setView("overview")} />}
+          {view === "jobs" && <Suspense fallback={<div className="panel-card resume-loading"><Sparkles size={18} /> Preparing your job matcher...</div>}><JobMatcher /></Suspense>}
+          {view !== "overview" && view !== "profile" && view !== "workspace" && view !== "jobs" && <ComingSoon view={view} onBack={() => setView("overview")} />}
         </div>
         <footer className="app-footer"><span>© 2026 ProofMatch</span><span><ShieldCheck size={13} /> Your data stays yours</span><span>Built for better career decisions</span></footer>
       </main>
