@@ -238,6 +238,7 @@ export default function MockSimulator({ onOpenPrep }: Props) {
     }
     finishing.current = false;
     const next = buildMockSession(selectedPrep, mode, duration);
+    setClockNow(Date.now());
     setActive(next);
     setNotice({ tone: "info", title: "Your mock interview has started", body: "Answer aloud or type your response. The timer continues until you pause or finish the round." });
   }
@@ -260,6 +261,7 @@ export default function MockSimulator({ onOpenPrep }: Props) {
   }
   function resumeSession() {
     if (!active || active.status !== "active" || !active.paused || active.remainingSeconds <= 0) return;
+    setClockNow(Date.now());
     setActive({ ...active, paused: false, deadlineAt: new Date(Date.now() + active.remainingSeconds * 1000).toISOString() });
     setNotice({ tone: "info", title: "Timer resumed", body: "Your remaining interview time is running." });
   }
