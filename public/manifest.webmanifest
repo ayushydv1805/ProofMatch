@@ -1,0 +1,23 @@
+{
+  "name": "ProofMatch — Career Intelligence",
+  "short_name": "ProofMatch",
+  "description": "Build a clearer path to your next career opportunity.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#17243d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "education"
+  ]
+}
