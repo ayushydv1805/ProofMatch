@@ -4,7 +4,7 @@
 
 ProofMatch is being built as a career intelligence workspace for students, freshers and professionals. It will grow from a transparent resume/job-fit foundation into an evidence-backed career preparation platform.
 
-## Phase 1 through Phase 5 include
+## Phase 1 through Phase 6 include
 
 - Responsive application shell and dashboard
 - Career profile setup and local persistence
@@ -26,6 +26,9 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Saved roadmap history, task completion tracking, progress calculation and Markdown export
 - Role-specific interview practice generated from saved job matches, with DSA, CS fundamentals, project and behavioural questions
 - Editable answer drafts, self-review rubrics, confidence markers, review tracking, private history and Markdown export
+- Timed mixed SDE, technical and behavioural mock rounds based on saved interview preparation sets
+- Shuffled question order, deterministic follow-up prompts, pause/resume, live countdown and question-by-question transcript
+- Post-round activity report covering developed answers, follow-ups, self-rated confidence, rubric coverage and topic breakdown
 
 ## Phase 2 through Phase 4 privacy and scoring notes
 
@@ -41,6 +44,8 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Signed-in roadmap content and completion status are stored in the user's private `skill_roadmaps` rows. Demo roadmaps remain in local browser storage.
 - Phase 5 question generation is deterministic and uses the saved job-match skill vocabulary; no resume or job description is sent to an external AI provider.
 - Interview answers are stored in the user's private `interview_preps` rows when signed in, or in local browser storage in demo mode. The rubric is a self-review checklist, not automatic semantic answer grading.
+- Phase 6 completed mock transcripts and activity summaries are stored in the user's private `mock_interview_sessions` rows. An in-progress round is temporarily autosaved in that browser so it can be resumed after a refresh; it is synced to the account when completed.
+- Mock interview reports measure answer activity and self-assessment only. They do not grade technical correctness, imitate a real employer's exact interview, or predict hiring outcomes.
 - Completing a roadmap task means the stated deliverable was produced; it does not automatically endorse adding that skill to a resume.
 
 ## Tech stack
@@ -60,11 +65,12 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 6. Apply `supabase/migrations/202612200003_job_matches.sql` after the Phase 2 migration.
 7. Apply `supabase/migrations/202612200004_skill_roadmaps.sql` after the Phase 3 migration.
 8. Apply `supabase/migrations/202612200005_interview_preps.sql` after the Phase 4 migration.
-9. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
+9. Apply `supabase/migrations/202612200006_mock_interview_sessions.sql` after the Phase 5 migration.
+10. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
    - `https://proofmatch-ayush0018.vercel.app/**`
    - `https://proofmatch-e5xs.onrender.com/**`
    - `http://localhost:5173/**`
-10. Start the app: `npm run dev`
+11. Start the app: `npm run dev`
 
 Without Supabase variables, the app runs in **local demo mode**. Profile edits are stored in this browser only. Demo mode is not an authenticated account and does not sync across devices.
 
