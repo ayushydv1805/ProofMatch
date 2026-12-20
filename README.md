@@ -1,0 +1,58 @@
+# ProofMatch
+
+**AI-powered resume intelligence and career readiness.**
+
+ProofMatch is being built as a career intelligence workspace for students, freshers and professionals. It will grow from a transparent resume/job-fit foundation into an evidence-backed career preparation platform.
+
+## Phase 1 includes
+
+- Responsive application shell and dashboard
+- Career profile setup and local persistence
+- Supabase Auth integration hooks (email/password)
+- Supabase profile persistence when environment variables are configured
+- Row-level security migration for private user profiles
+- Clear demo mode when no Supabase project is connected
+
+## Tech stack
+
+- React + TypeScript + Vite
+- Tailwind CSS
+- Supabase Auth + PostgreSQL
+- Vercel and Render static hosting
+
+## Local setup
+
+1. Install Node.js 20 or newer.
+2. Install dependencies: `npm install`
+3. Copy `.env.example` to `.env.local`.
+4. Add the URL and publishable key from a dedicated ProofMatch Supabase project.
+5. Apply `supabase/migrations/202612200001_initial_profiles.sql` to that project.
+6. Start the app: `npm run dev`
+
+Without Supabase variables, the app runs in **local demo mode**. Profile edits are stored in this browser only. Demo mode is not an authenticated account and does not sync across devices.
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | ProofMatch Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (safe for browser use with RLS) |
+
+Never put a Supabase secret/service-role key in a `VITE_*` variable or browser code.
+
+## Build and checks
+
+- `npm run typecheck`
+- `npm run build`
+
+## Deployment
+
+### Vercel
+Import this repository, use the Vite preset, and set the two environment variables above when Supabase is ready. Build command: `npm run build`; output directory: `dist`.
+
+### Render
+Create a Static Site connected to this repository. Build command: `npm ci && npm run build`; publish directory: `dist`. Add the same two environment variables when Supabase is ready.
+
+## Product integrity
+
+ProofMatch will show how indicators are calculated and will never invent skills, achievements, work experience or project outcomes. Scores are estimates, not promises of ATS passage or employment.
