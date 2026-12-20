@@ -29,6 +29,9 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 - Timed mixed SDE, technical and behavioural mock rounds based on saved interview preparation sets
 - Shuffled question order, deterministic follow-up prompts, pause/resume, live countdown and question-by-question transcript
 - Post-round activity report covering developed answers, follow-ups, self-rated confidence, rubric coverage and topic breakdown
+- Topic-wise DSA practice library with 18 curated Easy and Medium problems across eight core topics
+- JavaScript solution editor, public sample tests, isolated browser-worker execution with a 1.5-second timeout, and progressively revealed hints
+- Saved code drafts, attempts, solved status, latest test results, hint usage and practice time, synced privately for signed-in users or stored locally in demo mode
 
 ## Phase 2 through Phase 4 privacy and scoring notes
 

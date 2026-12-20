@@ -32,7 +32,7 @@ export async function runJavaScriptSolution(code: string, problem: DsaProblem): 
     "    ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'importScripts', 'indexedDB', 'caches'].forEach(function(name) {",
     "      try { Object.defineProperty(self, name, { value: undefined, configurable: false }); } catch (_) {}",
     "    });",
-    "    const factory = new Function('\\\"use strict\\\";\\\\n' + code + '\\\\n; return ' + functionName + ';');",
+    "    const factory = new Function('\"use strict\";\\n' + code + '\\n; return ' + functionName + ';');",
     "    const candidate = factory();",
     "    if (typeof candidate !== 'function') throw new Error('Define the function named ' + functionName + ' using the provided starter signature.');",
     "    const normalise = function(value) {",
