@@ -151,13 +151,14 @@ export default function MockSimulator({ onOpenPrep }: Props) {
   }, [preps, selectedPrepId]);
 
   useEffect(() => {
+    if (loading) return;
     if (active?.status === "active") {
       const draft: LocalDraft = { ownerKey: userId ?? "demo", session: active };
       try { localStorage.setItem(ACTIVE_KEY, JSON.stringify(draft)); } catch { /* Best-effort local recovery. */ }
     } else {
       localStorage.removeItem(ACTIVE_KEY);
     }
-  }, [active, userId]);
+  }, [active, userId, loading]);
 
   useEffect(() => {
     if (!active || active.status !== "active" || active.paused) return;
