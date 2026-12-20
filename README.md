@@ -28,9 +28,19 @@ ProofMatch is being built as a career intelligence workspace for students, fresh
 3. Copy `.env.example` to `.env.local`.
 4. Add the URL and publishable key from a dedicated ProofMatch Supabase project.
 5. Apply `supabase/migrations/202612200001_initial_profiles.sql` to that project.
-6. Start the app: `npm run dev`
+6. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to `https://proofmatch-ayush0018.vercel.app` and add these Redirect URLs:
+   - `https://proofmatch-ayush0018.vercel.app/**`
+   - `https://proofmatch-e5xs.onrender.com/**`
+   - `http://localhost:5173/**`
+7. Start the app: `npm run dev`
 
 Without Supabase variables, the app runs in **local demo mode**. Profile edits are stored in this browser only. Demo mode is not an authenticated account and does not sync across devices.
+
+## Cloud authentication setup
+
+The project code is connected to the dedicated Supabase project `orgnqbzyycmmcsowenhu`. The profile table and row-level security policies are already applied. The production environment variables are configured on Vercel and Render.
+
+Before testing email confirmation links, configure the Site URL and Redirect URLs above in Supabase Auth. Supabase requires the `redirectTo` URL to match an allowed redirect URL. See the [Supabase redirect URL guide](https://supabase.com/docs/guides/auth/redirect-urls).
 
 ## Environment variables
 
